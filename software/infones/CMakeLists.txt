@@ -122,8 +122,10 @@ pico_add_extra_outputs(infoNES)
 # 機器碼裡了,搬 bytes 只會讓每個指標都指向錯的地方。只能重新 link。
 #
 # 產出兩個檔案:
-#   infoNES.uf2            只有本體,前 16KB 是空的 —— 不能單獨燒錄
-#   infoNES_standalone.uf2 跳板 + 本體 —— USB 拖進去或放 SD 卡給載入器都可以
+#   infoNES.uf2            只有本體,前 16KB 是空的 —— 放 SD 卡給載入器選單用(封面 INFONES.RAW),
+#                          不能單獨燒錄
+#   infoNES_standalone.uf2 跳板 + 本體 —— 只給 USB 燒。載入器其實也吃得下,
+#                          但 SD 卡上統一用 infoNES.uf2,跟其他 retro app 命名一致
 #
 # 預設關閉,所以原本的 build 流程完全不受影響。
 # ---------------------------------------------------------------------------

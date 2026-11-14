@@ -136,12 +136,13 @@ cmake .. -G Ninja   -DLOADER_OFFSET_BUILD=ON   -DLOADER_PATH=<rp2040-retro-loade
 | 產物 | 給 retro-loader | 單獨燒錄 |
 |---|---|---|
 | `infoNES.uf2`（預設模式） | ✗ | ✓ |
-| `infoNES.uf2`（偏移模式） | ✓ | ✗ 前 16KB 是空的，開機沒東西可執行 |
-| **`infoNES_standalone.uf2`**（偏移 + 跳板） | **✓** | **✓** |
+| **`infoNES.uf2`（偏移模式）** | **✓ SD 卡用這個** | ✗ 前 16KB 是空的，開機沒東西可執行 |
+| `infoNES_standalone.uf2`（偏移 + 跳板） | 可以，但 SD 卡請用上一列的名字 | ✓ |
 
-**日常只要發佈 `infoNES_standalone.uf2` 就好**，兩種用法都吃得下：USB 拖進去時
-跳板落在 `0x10000000` 負責開機；放進 SD 卡時載入器會把跳板那幾個 block 丟掉、
-只寫本體。
+**命名規則跟其他 retro app 一致**：SD 卡上放 `infoNES.uf2`（封面 `INFONES.RAW`），
+`infoNES_standalone.uf2` 只給 USB 燒。standalone 檔放 SD 卡其實也能跑（載入器會把
+跳板那幾個 block 丟掉、只寫本體），但會讓選單上的名字跟其他 app 不一致。
+發佈時兩個檔都要附上。
 
 合併是 build 的 POST_BUILD 自動跑的，前提是 loader 那邊已經編過一次
 （需要 `build/trampoline.uf2`）。找不到跳板只會警告、不擋 build。
@@ -215,7 +216,7 @@ SDK 沒有理由去清它。
 
 ### 目前沒有把偏移設成預設
 
-雖然 `infoNES_standalone.uf2` 兩種用法都吃得下，但把偏移設成預設會讓 infoNES 的
+雖然偏移版已經能同時涵蓋 SD 卡與 USB 兩種用法，但把偏移設成預設會讓 infoNES 的
 **預設編譯路徑依賴一個外部倉庫**（linker script 和跳板都在 loader 那邊）。
 對只想單獨玩 infoNES 的人是不必要的負擔。
 
