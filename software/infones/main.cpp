@@ -1848,7 +1848,15 @@ int main()
     }
     // When a game is started from the menu, the menu will reboot the device.
     // After reboot the emulator will start the selected game.
-    if (watchdog_caused_reboot() && isFatalError == false)
+    //
+    // 用 watchdog_enable_caused_reboot() 而不是 watchdog_caused_reboot():
+    // 只認「menu.cpp 的 watchdog_enable() 造成的重置」(pico-sdk 會在 scratch[4]
+    // 留魔術數字)。後者只看 watchdog_hw->reason,而 reason 是唯讀的 —— 在
+    // rp2040-retro-loader 底下,別的專題用 watchdog 重置回到載入器選單、再選
+    // infones 時(載入器是用「跳」的,不重置晶片),reason 仍然非 0,infones
+    // 就會誤以為是自己選完遊戲,直接跑上次的遊戲。載入器顯示選單時也會清掉
+    // scratch[4],雙重保險。
+    if (watchdog_enable_caused_reboot() && isFatalError == false)
     {
         // Determine loaded rom
         printf("Rebooted by menu\n");
